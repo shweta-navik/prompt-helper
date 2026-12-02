@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptWave - Smart AI Prompt Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; padding: 20px; text-align: center; }
+    .container { max-width: 600px; margin: auto; background: #1e293b; padding: 30px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+    h1 { color: #38bdf8; margin-bottom: 5px; }
+    p.sub { color: #94a3b8; margin-bottom: 20px; }
+    input, select { width: 90%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 16px; }
+    button.gen-btn { background: #38bdf8; color: #0f172a; font-weight: bold; padding: 14px 28px; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 10px; width: 95%; }
+    button.gen-btn:hover { background: #0284c7; color: white; }
+    .result-box { display: none; margin-top: 25px; background: #0f172a; padding: 20px; border-radius: 12px; border: 1px solid #38bdf8; text-align: left; }
+    #promptText { color: #e2e8f0; line-height: 1.6; white-space: pre-line; }
+    .copy-btn { background: #22c55e; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 12px; }
+    .footer { margin-top: 20px; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌊 PromptWave Generator</h1>
+    <p class="sub">Kisi bhi kaam ke liye best AI prompt seconds mein banayein!</p>
+
+    <input type="text" id="topic" placeholder="Apna topic likhein (jaise: Web Development, Interview, Essay)">
+    <select id="category">
+      <option value="study">📚 Study & Easy Explanation</option>
+      <option value="coding">💻 Coding & Project Builder</option>
+      <option value="career">💼 Resume & Interview Prep</option>
+      <option value="creative">🎨 Creative Writing & Ideas</option>
+    </select>
+
+    <button class="gen-btn" onclick="generatePrompt()">✨ Smart Prompt Banayein</button>
+
+    <div class="result-box" id="resultBox">
+      <strong>Aapka Ready AI Prompt:</strong>
+      <p id="promptText"></p>
+      <button class="copy-btn" onclick="copyPrompt()">📋 Prompt Copy Karein</button>
+    </div>
+
+    <div class="footer">Built by Shweta Navik 🚀</div>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const topic = document.getElementById("topic").value.trim();
+      const cat = document.getElementById("category").value;
+      const resultBox = document.getElementById("resultBox");
+      const promptText = document.getElementById("promptText");
+
+      if (!topic) {
+        alert("Pehle koi topic likhein!");
+        return;
+      }
+
+      let finalPrompt = "";
+      if (cat === "study") {
+        finalPrompt = Act as an expert teacher. Explain "${topic}" in very simple, everyday language with real-life examples. Break it down into 5 easy steps and give me 3 practice questions at the end.;
+      } else if (cat === "coding") {
+        finalPrompt = Act as a senior software developer. Help me build a beginner-friendly project on "${topic}". Give me clean, well-structured HTML, CSS, and JavaScript code with step-by-step instructions.;
+      } else if (cat === "career") {
+        finalPrompt = Act as a career coach. Help me prepare for "${topic}". List the top 5 important skills, common interview questions with strong sample answers, and tips to stand out.;
+      } else {
+        finalPrompt = Act as a creative strategist. Give me 5 unique, out-of-the-box ideas related to "${topic}" with catchy titles and a clear action plan for each.;
+      }
+
+      promptText.innerText = finalPrompt;
+      resultBox.style.display = "block";
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("promptText").innerText;
+      navigator.clipboard.writeText(text);
+      alert("✅ Prompt copy ho gaya! Ab ise kisi bhi AI mein paste karein.");
+    }
+  </script>
+</body>
+</html>
